@@ -37,6 +37,9 @@ public class CharacterEntity {
     @Column(name = "unity_model_asset_id", nullable = false, length = 100)
     private String unityModelAssetId;
 
+    @Column(name = "avatar_url")
+    private String avatarUrl;
+
     @ManyToMany(fetch = FetchType.EAGER, cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @JoinTable(
             name = "character_available_animations",
@@ -114,6 +117,14 @@ public class CharacterEntity {
 
     public void setUnityModelAssetId(String unityModelAssetId) {
         this.unityModelAssetId = unityModelAssetId;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
     }
 
     public List<AnimationTrigger> getAvailableAnimations() {
